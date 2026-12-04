@@ -17,6 +17,7 @@
       $('printBtn')?.addEventListener('click', () => window.dlaPrintReport?.());
       $('exportBtn')?.addEventListener('click', () => this.exportPdf());
       $('helpBtn')?.addEventListener('click', () => this.showHelp());
+      $('aboutBtn')?.addEventListener('click', () => this.showAbout());
       this.addPrintStyles();
     }
 
@@ -186,8 +187,80 @@
       return window.dlaExportColoredPdf();
     }
 
+    // The guide is intentionally separate from the project/author information.
+    // All controls documented here were checked against the current event handlers.
     showHelp() {
-      if (!this.helpDialog) {
+      if (!this.guideDialog) {
+        const dialog = document.createElement('dialog');
+        dialog.className = 'dla-help-dialog dla-guide-dialog';
+        dialog.setAttribute('aria-label', 'User guide');
+        dialog.innerHTML = `
+          <div class="dla-help-header">
+            <strong>User Guide</strong>
+            <form method="dialog"><button type="submit" aria-label="Close user guide">Close</button></form>
+          </div>
+          <div class="dla-help-paper dla-guide-paper">
+            <div class="dla-guide-intro">Digital Logic Circuit Designer &amp; Analyzer — Controls and Instructions</div>
+            <section><h3>Getting Started</h3>
+              <p>Use the Components panel to add inputs, gates, and outputs to the Circuit Design Area. Click a component button to place it on the canvas. Drag components to arrange the circuit, and connect their pins with wires.</p>
+              <p>Use the input switches to toggle values between 0 and 1. The edit control beside an input lets you rename its label.</p>
+            </section>
+            <section><h3>Mouse Controls</h3>
+              <table><thead><tr><th>Action</th><th>Function</th></tr></thead><tbody>
+                <tr><td>Left-click</td><td>Select a gate or wire, operate a control, or place a wire bend while drawing.</td></tr>
+                <tr><td>Left-click and drag</td><td>Move a gate, or draw a selection rectangle on empty canvas to select multiple items.</td></tr>
+                <tr><td>Double-click a wire</td><td>Start a new branch from that wire at the clicked location.</td></tr>
+                <tr><td>Right-click a gate</td><td>Open its context menu (available actions depend on component type), including rotation, deletion, and relevant input/enable/convert options.</td></tr>
+                <tr><td>Right-click a wire</td><td>Open wire-specific options, including diagonal routing when available.</td></tr>
+                <tr><td>Click empty canvas</td><td>Clear selection when not drawing a wire; when drawing, place an intermediate wire bend.</td></tr>
+              </tbody></table>
+            </section>
+            <section><h3>Keyboard Shortcuts</h3>
+              <table><thead><tr><th>Key</th><th>Function</th></tr></thead><tbody>
+                <tr><td><kbd>Enter</kbd></td><td>Finish an open wire/branch, or confirm a wire-segment move, when the corresponding operation is active.</td></tr>
+                <tr><td><kbd>Esc</kbd></td><td>Cancel an active drawing, branch, selection, or wire-editing operation. It also closes an open dialog.</td></tr>
+                <tr><td><kbd>Delete</kbd></td><td>Remove selected gates or wires (outside text-entry fields).</td></tr>
+                <tr><td><kbd>Backspace</kbd></td><td>Remove the last bend while routing a wire or branch, when supported by the active routing mode.</td></tr>
+                <tr><td><kbd>Ctrl + Z</kbd></td><td>Undo the last recorded circuit edit.</td></tr>
+                <tr><td><kbd>Ctrl + Y</kbd></td><td>Redo the last undone circuit edit.</td></tr>
+                <tr><td><kbd>Ctrl + Shift + Z</kbd></td><td>Alternative Redo shortcut.</td></tr>
+                <tr><td><kbd>Ctrl + C</kbd></td><td>Copy selected components.</td></tr>
+                <tr><td><kbd>Ctrl + V</kbd></td><td>Paste copied components.</td></tr>
+                <tr><td><kbd>Ctrl + D</kbd></td><td>Duplicate selected components.</td></tr>
+              </tbody></table>
+            </section>
+            <section><h3>Wires and Junctions</h3>
+              <p>Start a wire from a component pin and connect it to a compatible pin. Click the canvas to create intermediate bends. Double-click an existing wire to start a branch. Press Enter to leave an open branch endpoint, or Esc to cancel the current operation.</p>
+              <p>Junction nodes represent electrical connections. A wire bridge at a crossing represents wires passing over each other without an electrical connection. Diagonal routing is accessed through the wire context menu.</p>
+            </section>
+            <section><h3>Digital Components</h3>
+              <p>The bottom component toolbar contains Adders, Comparator, Encoder / Decoder, MUX / DEMUX, Latches, and Flip-Flops / CLK. Click a category, select the desired component, and place it on the canvas. Right-click a placed component for its available configuration options.</p>
+            </section>
+            <section><h3>Simulation and Analysis</h3>
+              <p>Connect the circuit, set its input values, then click <strong>Run</strong> to evaluate outputs. Use <strong>Stop</strong> to end simulation. The analysis areas show Boolean Equations, Truth Table, Karnaugh Map, Boolean Algebra &amp; Simplification, and Timing Diagram when applicable.</p>
+            </section>
+            <section><h3>Main Toolbar</h3>
+              <table><thead><tr><th>Button</th><th>Function</th></tr></thead><tbody>
+                <tr><td>New</td><td>Start a new circuit; prompts before discarding an existing design.</td></tr>
+                <tr><td>Open</td><td>Load a previously saved compatible JSON circuit file.</td></tr>
+                <tr><td>Undo / Redo</td><td>Step backward or forward through recorded circuit edits.</td></tr>
+                <tr><td>Save</td><td>Download the current circuit as a JSON file.</td></tr>
+                <tr><td>Print</td><td>Enter print-selection mode. Hover over a report frame, click the frame, review the preview, and print it in black and white.</td></tr>
+                <tr><td>Export PDF</td><td>Download the report as a color PDF.</td></tr>
+                <tr><td>Run / Stop</td><td>Start or stop circuit simulation.</td></tr>
+                <tr><td>Help</td><td>Open this user guide.</td></tr>
+                <tr><td>About</td><td>Show project, university, author, and supervisor information.</td></tr>
+              </tbody></table>
+            </section>
+          </div>`;
+        document.body.appendChild(dialog);
+        this.guideDialog = dialog;
+      }
+      if (!this.guideDialog.open) this.guideDialog.showModal();
+    }
+
+    showAbout() {
+      if (!this.aboutDialog) {
         const dialog = document.createElement('dialog');
         dialog.className = 'dla-help-dialog';
         dialog.setAttribute('aria-label', 'Project information');
@@ -196,11 +269,11 @@
             <form method="dialog"><button type="submit" aria-label="Close project information">Close</button></form>
           </div><div class="dla-help-paper"></div>`;
         document.body.appendChild(dialog);
-        this.helpDialog = dialog;
+        this.aboutDialog = dialog;
       }
-      // Mirror the existing credits verbatim; no separate hard-coded copy can go stale.
+      // Keep the existing credit details in sync with their footer source.
       const source = document.getElementById('project-credits');
-      const paper = this.helpDialog.querySelector('.dla-help-paper');
+      const paper = this.aboutDialog.querySelector('.dla-help-paper');
       paper.replaceChildren();
       if (source) {
         const copy = source.cloneNode(true);
@@ -212,7 +285,7 @@
         message.textContent = 'Project information is unavailable.';
         paper.appendChild(message);
       }
-      if (!this.helpDialog.open) this.helpDialog.showModal();
+      if (!this.aboutDialog.open) this.aboutDialog.showModal();
     }
 
     addPrintStyles() {
@@ -242,6 +315,21 @@
           border-color:#444; }
         .dla-help-dialog #dla-help-credits a { color:#111; }
         .dla-help-dialog #dla-help-credits .credits-copyright { color:#444; }
+        .dla-guide-paper { text-align:left; line-height:1.55; padding:22px 27px; }
+        .dla-guide-intro { font-weight:700; text-align:center; padding:9px 0 15px; color:#173451; }
+        .dla-guide-paper section { margin:0 0 19px; }
+        .dla-guide-paper h3 { font-size:18px; border-bottom:1px solid #bbc9d4;
+          margin:0 0 9px; padding-bottom:5px; color:#122c46; }
+        .dla-guide-paper p { margin:7px 0; color:#172637; }
+        .dla-guide-paper table { width:100%; border-collapse:collapse; font-size:14px; table-layout:fixed; }
+        .dla-guide-paper th,.dla-guide-paper td { padding:9px 10px; border:1px solid #bcc7d0;
+          vertical-align:top; overflow-wrap:anywhere; color:#152335; }
+        .dla-guide-paper th { background:#eaf0f5; color:#122c46; text-align:left; }
+        .dla-guide-paper th:first-child,.dla-guide-paper td:first-child { width:32%; }
+        .dla-guide-paper kbd { font:600 13px Arial,sans-serif; padding:2px 5px;
+          border:1px solid #bac6d2; border-radius:4px; background:#f2f5f8; white-space:nowrap; }
+        @media (max-width:600px) { .dla-guide-paper { padding:14px 9px; }
+          .dla-guide-paper table {font-size:12px;} .dla-guide-paper th,.dla-guide-paper td {padding:7px 5px;} }
         @media (max-width:600px) { .dla-help-paper { padding:10px 5px; }
           .dla-help-dialog #dla-help-credits { padding:18px 9px 36px; } }
       `;
