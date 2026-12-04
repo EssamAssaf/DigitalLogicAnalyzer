@@ -265,7 +265,7 @@
       e.preventDefault();e.stopImmediatePropagation();
     },true);
   }
-  document.addEventListener('keydown',e=>{if(selecting&&e.key==='Escape'){stopSelection();e.preventDefault();}},true);
+  document.addEventListener('keydown',e=>{if(selecting&&e.key==='Escape'){stopSelection();e.preventDefault();e.stopImmediatePropagation();}},true);
 
   function showPreview(def){
     const page=buildPage(def);if(!page){alert('This frame is empty or not visible.');return;}

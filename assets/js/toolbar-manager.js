@@ -236,8 +236,15 @@
             <section><h3>Digital Components</h3>
               <p>The bottom component toolbar contains Adders, Comparator, Encoder / Decoder, MUX / DEMUX, Latches, and Flip-Flops / CLK. Click a category, select the desired component, and place it on the canvas. Right-click a placed component for its available configuration options.</p>
             </section>
+            <section><h3>Design Mode &amp; Simulation Mode</h3>
+              <p><strong>Workflow:</strong> Design Mode &rarr; <strong>Run</strong> &rarr; Simulation Mode (Locked) &rarr; <strong>Stop</strong> &rarr; Design Mode (Unlocked).</p>
+              <p><strong>Design Mode (before Run):</strong> Build and edit your circuit. You may add, move, rotate, delete, copy, and paste components; create or modify wires and branches; rename or configure inputs; and use Undo and Redo. Simulation results are hidden until you press Run.</p>
+              <p><strong>Simulation Mode (after Run):</strong> The circuit design is locked to prevent accidental changes. You cannot add, move, rotate, delete, copy, or paste components, change connections, edit wires, or use circuit-editing shortcuts such as Undo and Redo. You can inspect the circuit and its generated analysis results, including Boolean Equations, Truth Table, Karnaugh Maps (SOP/POS), Boolean Algebra &amp; Simplification, and Timing Diagram.</p>
+              <p><strong>Stop:</strong> Stop the simulation to hide the generated analysis results, clear the active output indication, and unlock the circuit for editing again. Your existing circuit layout and connections remain unchanged.</p>
+              <p><strong>Important:</strong> To make any change to the circuit, first press <strong>Stop</strong>, make your edits in Design Mode, and then press <strong>Run</strong> again to view updated results.</p>
+            </section>
             <section><h3>Simulation and Analysis</h3>
-              <p>Connect the circuit, set its input values, then click <strong>Run</strong> to evaluate outputs. Use <strong>Stop</strong> to end simulation. The analysis areas show Boolean Equations, Truth Table, Karnaugh Map, Boolean Algebra &amp; Simplification, and Timing Diagram when applicable.</p>
+              <p>Connect the circuit, set its input values, then click <strong>Run</strong> to evaluate outputs. Use <strong>Stop</strong> to end simulation and unlock editing. The analysis areas show Boolean Equations, Truth Table, Karnaugh Map, Boolean Algebra &amp; Simplification, and Timing Diagram when applicable.</p>
             </section>
             <section><h3>Main Toolbar</h3>
               <table><thead><tr><th>Button</th><th>Function</th></tr></thead><tbody>
@@ -245,9 +252,9 @@
                 <tr><td>Open</td><td>Load a previously saved compatible JSON circuit file.</td></tr>
                 <tr><td>Undo / Redo</td><td>Step backward or forward through recorded circuit edits.</td></tr>
                 <tr><td>Save</td><td>Download the current circuit as a JSON file.</td></tr>
-                <tr><td>Print</td><td>Enter print-selection mode. Hover over a report frame, click the frame, review the preview, and print it in black and white.</td></tr>
+                <tr><td>Print</td><td>Available in both Design Mode and Simulation Mode. Enter print-selection mode, hover over a frame, click it to preview and print. Press Esc at any time before selecting a frame to cancel without printing. Printing does not change the Run / Stop state or unlock circuit editing.</td></tr>
                 <tr><td>Export PDF</td><td>Download the report as a color PDF.</td></tr>
-                <tr><td>Run / Stop</td><td>Start or stop circuit simulation.</td></tr>
+                <tr><td>Run / Stop</td><td>Run analysis and lock circuit editing; Stop to hide results and unlock editing.</td></tr>
                 <tr><td>Help</td><td>Open this user guide.</td></tr>
                 <tr><td>About</td><td>Show project, university, author, and supervisor information.</td></tr>
               </tbody></table>

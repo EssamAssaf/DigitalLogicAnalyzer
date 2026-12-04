@@ -319,6 +319,12 @@
     const idx=Number(select.value);
     content.replaceChildren(renderMap('SOP',inputs,outputs,rows,idx,orientationSelect.value),renderMap('POS',inputs,outputs,rows,idx,orientationSelect.value));
   }
+  // Run reveals the K-Map after design mode hid it with display:none.
+  // SVG group boundaries require real cell dimensions, so recompute them
+  // only after the visible layout has been restored.
+  document.addEventListener('logic-run-state', event => {
+    if (event.detail?.active) requestAnimationFrame(() => render());
+  });
   document.addEventListener('logic-truth-updated', e => {model=e.detail;render();});
   select.addEventListener('change',render);
   orientationSelect.addEventListener('change',render);
