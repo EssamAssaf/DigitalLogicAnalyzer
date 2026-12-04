@@ -89,6 +89,46 @@ https://essamassaf.github.io/DigitalLogicAnalyzer/
 **GitHub Repository:**  
 https://github.com/EssamAssaf/DigitalLogicAnalyzer
 
+## What Is Digital Logic Circuit Designer & Analyzer?
+
+Digital Logic Circuit Designer & Analyzer is a free online digital logic simulator and interactive logic circuit design tool. It allows students, engineers, educators, and electronics enthusiasts to build, simulate, and analyze digital circuits directly in a web browser.
+
+The application combines a visual logic gate simulator with educational analysis tools, including truth table generation, Boolean algebra simplification, Karnaugh maps (K-maps), and timing diagrams.
+
+No software installation is required.
+
+## Who Can Use This Simulator?
+
+This online digital logic simulator is suitable for:
+
+- Engineering and computer science students studying digital electronics.
+- Educators teaching digital logic design and Boolean algebra.
+- Electronics enthusiasts experimenting with logic gates and digital circuits.
+- Researchers exploring combinational and sequential logic.
+- Learners practicing truth tables, Karnaugh maps, and Boolean expressions.
+
+## Supported Digital Logic Topics
+
+The application provides interactive learning and analysis tools for:
+
+- Online Digital Logic Simulation
+- Logic Gate Simulation (AND, OR, NOT, NAND, NOR, XOR, XNOR)
+- Digital Circuit Design and Analysis
+- Truth Table Generation
+- Boolean Algebra and Logic Simplification
+- Karnaugh Map (K-map) Simplification
+- Sum of Products (SOP)
+- Product of Sums (POS)
+- Minterms and Maxterms
+- De Morgan's Theorems
+- Combinational Logic Circuits
+- Sequential Logic Circuits
+- Multiplexers and Demultiplexers
+- Encoders and Decoders
+- Digital Adders and Comparators
+- Latches and Flip-Flops
+- Digital Timing Diagrams
+
 ---
 
 © 2026 Essam Mohamed Al-Assaf. All Rights Reserved.
